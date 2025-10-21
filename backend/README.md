@@ -207,6 +207,4 @@ curl -X POST http://localhost:3000/tasks \
 
 ## Autor
 
-Isaac Ortiz - [LinkedIn](www.linkedin.com/in/isaacortiz7) - [GitHub](https://github.com/IsaOrtiz7)
-
----
+Isaac Ortiz - LinkedIn | (https://www.linkedin.com/in/isaacortiz7/) - GitHub | (https://github.com/IsaOrtiz7)
