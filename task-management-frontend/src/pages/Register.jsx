@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import toast from 'react-hot-toast';
 
 const Register = () => {
   const [formData, setFormData] = useState({
@@ -23,22 +24,34 @@ const Register = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
+    setError("");
     setLoading(true);
 
     const result = await register(formData);
 
     if (result.success) {
-      navigate('/dashboard');
+      toast.success("¡Cuenta creada exitosamente!");
+      navigate("/dashboard");
     } else {
       setError(result.error);
+      toast.error("❌ " + result.error);
     }
-    
+
     setLoading(false);
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-indigo-500 to-white-600 flex items-center justify-center p-4">
+      <div className="absolute top-6 left-6 flex items-center gap-3">
+        <img 
+          src="/SIn fondo.png" 
+          alt="ZenTasks Logo" 
+          className="w-12 h-12"
+        />
+        <span className="text-2xl font-bold text-white">
+          ZenTasks
+        </span>
+      </div>
       <div className="bg-white rounded-lg shadow-2xl p-8 w-full max-w-md">
         <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">
           Crear Cuenta 📝
