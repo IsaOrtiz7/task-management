@@ -1,70 +1,80 @@
-# Task Management System
+# 📋 Task Management - Sistema Completo
 
-Sistema completo de gestión de tareas con autenticación JWT.
+Sistema fullstack de gestión de tareas con autenticación JWT.
 
-## 🚀 Tecnologías
+## 🏗️ Arquitectura
+```
+task-management/
+├── backend/              # API REST con NestJS
+│   ├── NestJS
+│   ├── MongoDB + Mongoose
+│   ├── JWT Authentication
+│   └── Swagger Documentation
+│
+└── frontend/             # App React
+    ├── React 18
+    ├── TailwindCSS
+    ├── React Router
+    └── Axios
+```
 
-### Backend
-- NestJS
-- MongoDB + Mongoose
-- JWT Authentication
-- Swagger Documentation
-- TypeScript
+---
 
-### Frontend (próximamente)
-- React + Vite
-- TailwindCSS
-- Axios
-
-## 📦 Instalación y ejecución
+## 🚀 Quick Start
 
 ### Backend
 ```bash
 cd backend
 npm install
-```
-
-Configura las variables de entorno:
-```bash
-cp .env.example .env
-```
-
-Edita `.env` con tus credenciales de MongoDB Atlas.
-
-Ejecuta el servidor:
-```bash
+# Configurar .env
 npm run start:dev
 ```
 
-### Documentación API (Swagger)
-Una vez corriendo el servidor, visita:
-```
-http://localhost:3000/api
-```
-
-## 🔐 Endpoints principales
-
-### Autenticación
-- `POST /auth/register` - Registrar usuario
-- `POST /auth/login` - Iniciar sesión
-
-### Tareas (requieren JWT)
-- `POST /tasks` - Crear tarea
-- `GET /tasks` - Listar tareas del usuario
-- `GET /tasks/:id` - Ver tarea específica
-- `PATCH /tasks/:id` - Actualizar tarea
-- `DELETE /tasks/:id` - Eliminar tarea
-
-## 📝 Variables de entorno
-```env
-MONGODB_URI=tu_conexion_mongodb
-JWT_SECRET=tu_secreto_jwt
-JWT_EXPIRES_IN=7d
-PORT=3000
+### Frontend
+```bash
+cd frontend
+npm install
+npm run dev
 ```
 
-## 👨‍💻 Desarrollo
+---
 
-Proyecto desarrollado como reto técnico para SENA Developer.
+## 📚 Documentación
 
-**Stack:** NestJS + MongoDB + React (próximamente)
+- [Backend README](./backend/README.md)
+- [Frontend README](./frontend/README.md)
+- [API Documentation (Swagger)](http://localhost:3000/api)
+
+---
+
+## ✨ Características principales
+
+- 🔐 Autenticación JWT completa
+- 📝 CRUD de tareas
+- 🎨 UI moderna con TailwindCSS
+- 📱 Diseño responsive
+- 🔒 Seguridad (usuarios solo ven sus tareas)
+- 📚 Documentación con Swagger
+- ⚡ Performance optimizado
+
+---
+
+## 🛠️ Stack Tecnológico
+
+**Backend:**
+- NestJS, TypeScript, MongoDB, Mongoose, JWT, Swagger
+
+**Frontend:**
+- React, Vite, TailwindCSS, React Router, Axios
+
+---
+
+## 📸 Screenshots
+
+Agrega capturas aquí
+
+---
+
+## 👤 Autor
+
+Isaac Ortiz - [LinkedIn](www.linkedin.com/in/isaacortiz7) - [GitHub](https://github.com/IsaOrtiz7)
