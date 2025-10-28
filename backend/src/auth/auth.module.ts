@@ -26,4 +26,5 @@ import { JwtStrategy } from './jwt.strategy';
   providers: [AuthService, JwtStrategy],
   exports: [JwtStrategy, PassportModule],
 })
+
 export class AuthModule {}

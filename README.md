@@ -1,4 +1,4 @@
-# 📋 Task Management - Sistema Completo
+# ZenTasks - Sistema de Gestión de Tareas
 
 Sistema fullstack de gestión de tareas con autenticación JWT.
 

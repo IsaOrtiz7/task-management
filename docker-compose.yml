@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  # ========================================
+  # Servicio Backend (NestJS API)
+  # ========================================
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: zentasks-backend
+    ports:
+      - "3000:3000"
+    environment:
+      - MONGODB_URI=${MONGODB_URI}
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_EXPIRES_IN=${JWT_EXPIRES_IN:-7d}
+      - PORT=3000
+    restart: unless-stopped
+    networks:
+      - zentasks-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ========================================
+  # Servicio Frontend (React + Nginx)
+  # ========================================
+  frontend:
+    build:
+      context: ./task-management-frontend
+      dockerfile: Dockerfile
+    container_name: zentasks-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - zentasks-network
+
+# ========================================
+# Red compartida entre servicios
+# ========================================
+networks:
+  zentasks-network:
+    driver: bridge
